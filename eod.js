@@ -41,11 +41,16 @@
  document.querySelector('#add-meeting').onclick=addMeeting;
  const reportDate=()=>{const d=new Date();return String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')+'/'+d.getFullYear()};
  document.querySelector('#generate-eod').onclick=()=>{
-  const bullets=items.filter(item=>selected.has(item.id)).map(item=>'-'+item.text);
-  const lines=['Subject: EOD REPORT_'+reportDate(),'','Good Day!','','For today\'s task here is what I accomplished:','',...(bullets.length?bullets:['-']),''];
-  if(meetingToggle.checked)[...meetingsList.children].forEach(card=>{
+  const meetings=meetingToggle.checked?[...meetingsList.children].map(card=>{
    const value=name=>card.querySelector('[data-meeting-field="'+name+'"]').value.trim();
-   lines.push('What: '+(value('title')||'(Meeting title)'),'When: '+(value('when')||'(Date and Time)'),'Who: '+(value('who')||'(Who organized the meeting)'),'Where: '+(value('where')||'(Platform used)'),'');
+   return {title:value('title'),when:value('when'),who:value('who'),where:value('where')};
+  }):[];
+  const taskBullets=items.filter(item=>selected.has(item.id)).map(item=>'-'+item.text);
+  const meetingBullets=meetings.filter(meeting=>meeting.title).map(meeting=>'-Attended '+meeting.title);
+  const bullets=taskBullets.concat(meetingBullets);
+  const lines=['Subject: EOD REPORT_'+reportDate(),'','Good Day!','','For today\'s task here is what I accomplished:','',...(bullets.length?bullets:['-']),''];
+  meetings.forEach(meeting=>{
+   lines.push('What: '+(meeting.title||'(Meeting title)'),'When: '+(meeting.when||'(Date and Time)'),'Who: '+(meeting.who||'(Who organized the meeting)'),'Where: '+(meeting.where||'(Platform used)'),'');
   });
   lines.push('Thank you and Godbless','','Stay Safe and Healthy','','Best Regards,',document.querySelector('#signature-name').value.trim()||'Name',document.querySelector('#signature-department').value.trim()||'Department',document.querySelector('#signature-email').value.trim()||'HSI Gmail');
   document.querySelector('#eod-output').value=lines.join('\n');
