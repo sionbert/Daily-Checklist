@@ -31,6 +31,11 @@
   .eod-result textarea{width:100%;resize:vertical;padding:12px;border:1px solid #dfe6e3;border-radius:9px;font:13px/1.6 "Segoe UI",Arial,sans-serif;white-space:pre-wrap}
   #copy-status{color:#16856d;font-size:12px}
   .help-text{color:#78837f;font-size:13px;line-height:1.5}
+  .extra-section{display:grid;gap:8px;padding-top:14px;border-top:1px solid #e9eeec}
+  .extra-row{display:flex;gap:8px}
+  .extra-row input{height:40px;flex:1;min-width:0;padding:0 10px;border:1px solid #dfe6e3;border-radius:8px;font:inherit;font-size:13px}
+  .secondary-button{height:40px;justify-self:start;padding:0 14px;border:1px solid #dfe6e3;border-radius:9px;background:white;color:#16856d;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .secondary-button:hover{border-color:#16856d;background:#f4faf7}
   [hidden]{display:none!important}
   @media(max-width:500px){.field-grid{grid-template-columns:1fr}.card{padding:18px}}
  </style>
@@ -42,6 +47,11 @@
   <div class="eod-form">
    <label class="field-label">Accomplishments <span>Select the tasks to include. Today's completed tasks are preselected.</span></label>
    <ul id="eod-tasks" class="eod-tasks"></ul>
+   <div class="extra-section">
+    <label class="field-label">Additional accomplishments <span>For today's EOD only. These will not be added to your daily routine.</span></label>
+    <ul id="extra-list" class="extra-list"></ul>
+    <button id="add-extra" class="secondary-button" type="button">Add accomplishment</button>
+   </div>
    <label class="toggle-row"><input id="include-meeting" type="checkbox"><span>Include a meeting or activity</span></label>
    <div id="meeting-fields" hidden><div id="meetings-list"></div><button id="add-meeting" class="primary-button" type="button">Add another meeting</button></div>
    <div class="field-grid signature">

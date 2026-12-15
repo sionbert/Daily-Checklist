@@ -19,6 +19,30 @@
   box.onchange=()=>{if(box.checked)selected.add(item.id);else selected.delete(item.id)};
   text.textContent=item.text;row.append(box,text);taskList.append(row);
  });
+ const extraKey='daily-eod-extras-v1';
+ let extraItems=[];
+ try{
+  const savedExtras=JSON.parse(sessionStorage.getItem(extraKey));
+  if(savedExtras&&savedExtras.date===today()&&Array.isArray(savedExtras.items))extraItems=savedExtras.items;
+  else sessionStorage.removeItem(extraKey);
+ }catch(_){}
+ const extraList=document.querySelector('#extra-list');
+ const saveExtras=()=>{try{sessionStorage.setItem(extraKey,JSON.stringify({date:today(),items:extraItems}))}catch(_){}};
+ function renderExtras(){
+  extraList.replaceChildren();
+  extraItems.forEach((item,index)=>{
+   const row=document.createElement('li');row.className='extra-row';
+   const input=document.createElement('input');input.type='text';input.maxLength=200;input.value=item.text;input.placeholder='What else did you accomplish?';input.setAttribute('aria-label','Additional accomplishment '+(index+1));
+   input.oninput=()=>{item.text=input.value;saveExtras()};
+   const remove=document.createElement('button');remove.type='button';remove.className='remove-meeting';remove.textContent='Remove';remove.setAttribute('aria-label','Remove accomplishment '+(index+1));remove.onclick=()=>{extraItems=extraItems.filter(candidate=>candidate.id!==item.id);saveExtras();renderExtras()};
+   row.append(input,remove);extraList.append(row);
+  });
+ }
+ document.querySelector('#add-extra').onclick=()=>{
+  extraItems.push({id:Date.now()+'-'+Math.random(),text:''});saveExtras();renderExtras();
+  extraList.lastElementChild.querySelector('input').focus();
+ };
+ renderExtras();
  const meetingToggle=document.querySelector('#include-meeting');
  const meetingFields=document.querySelector('#meeting-fields');
  const meetingsList=document.querySelector('#meetings-list');
@@ -46,9 +70,18 @@
    return {title:value('title'),when:value('when'),who:value('who'),where:value('where')};
   }):[];
   const taskBullets=items.filter(item=>selected.has(item.id)).map(item=>'-'+item.text);
+  const extraBullets=extraItems.map(item=>item.text.trim()).filter(Boolean).map(text=>'-'+text);
   const meetingBullets=meetings.filter(meeting=>meeting.title).map(meeting=>'-Attended '+meeting.title);
-  const bullets=taskBullets.concat(meetingBullets);
-  const lines=['Subject: EOD REPORT_'+reportDate(),'','Good Day!','','For today\'s task here is what I accomplished:','',...(bullets.length?bullets:['-']),''];
+  const bullets=taskBullets.concat(extraBullets,meetingBullets);
+  const lines=[
+   'To: shanellashleychico.hs@gmail.com',
+   'Cc: tsingson@highlysucceed.com, mjlemuel@highlysucceed.com, arnz@highlysucceed.com',
+   'Bcc: richardyaojr.hs@gmail.com',
+   'Subject: EOD REPORT_'+reportDate(),
+   '',
+   'Good Day!','','For today\'s task here is what I accomplished:','',
+   ...(bullets.length?bullets:['-']),''
+  ];
   meetings.forEach(meeting=>{
    lines.push('What: '+(meeting.title||'(Meeting title)'),'When: '+(meeting.when||'(Date and Time)'),'Who: '+(meeting.who||'(Who organized the meeting)'),'Where: '+(meeting.where||'(Platform used)'),'');
   });
@@ -61,4 +94,8 @@
   try{await navigator.clipboard.writeText(output.value)}catch(_){output.select();document.execCommand('copy')}
   document.querySelector('#copy-status').textContent='Copied to clipboard.';
  };
+ const pageDate=today();
+ window.setInterval(()=>{
+  if(today()!==pageDate){extraItems=[];try{sessionStorage.removeItem(extraKey)}catch(_){}renderExtras()}
+ },30000);
 })();
