@@ -24,7 +24,23 @@
   document.querySelector('#percent').textContent=pct+'%';
   document.querySelector('#bar').style.width=pct+'%';
   if(!items.length){const empty=document.createElement('li');empty.textContent='Add your first item to get started.';list.append(empty)}
-  items.forEach(item=>{const row=document.createElement('li');if(item.done)row.className='done';const box=document.createElement('input');box.type='checkbox';box.checked=item.done;box.setAttribute('aria-label','Mark '+item.text+' complete');box.onchange=()=>{item.done=box.checked;save();render();renderEodTasks()};const label=document.createElement('span');label.textContent=item.text;const del=document.createElement('button');del.type='button';del.textContent='x';del.setAttribute('aria-label','Delete '+item.text);del.onclick=()=>{items=items.filter(x=>x.id!==item.id);save();render();renderEodTasks()};row.append(box,label,del);list.append(row)});
+  items.forEach(item=>{
+   const row=document.createElement('li');if(item.done)row.className='done';
+   const box=document.createElement('input');box.type='checkbox';box.checked=item.done;box.setAttribute('aria-label','Mark '+item.text+' complete');box.onchange=()=>{item.done=box.checked;save();render();renderEodTasks()};
+   const label=document.createElement('span');label.textContent=item.text;
+   const edit=document.createElement('button');edit.type='button';edit.className='task-action';edit.textContent='Edit';edit.setAttribute('aria-label','Edit '+item.text);
+   edit.onclick=()=>{
+    const editor=document.createElement('form');editor.className='edit-form';
+    const field=document.createElement('input');field.type='text';field.maxLength=160;field.value=item.text;field.setAttribute('aria-label','Edit task');
+    const saveEdit=document.createElement('button');saveEdit.type='submit';saveEdit.textContent='Save';
+    const cancel=document.createElement('button');cancel.type='button';cancel.className='cancel-edit';cancel.textContent='Cancel';cancel.onclick=render;
+    editor.append(field,saveEdit,cancel);
+    editor.onsubmit=event=>{event.preventDefault();const text=field.value.trim();if(!text){field.focus();return}item.text=text;save();render();renderEodTasks()};
+    row.replaceChildren(box,editor);field.focus();field.select();
+   };
+   const del=document.createElement('button');del.type='button';del.className='task-action delete-task';del.textContent='Delete';del.setAttribute('aria-label','Delete '+item.text);del.onclick=()=>{items=items.filter(x=>x.id!==item.id);eodSelected.delete(item.id);save();render();renderEodTasks()};
+   row.append(box,label,edit,del);list.append(row)
+  });
   renderEodTasks();
  }
  document.querySelector('#today').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date());
