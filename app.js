@@ -10,6 +10,13 @@
  }catch(_){}
  const save=()=>localStorage.setItem(key,JSON.stringify({date:date(),items}));
  const list=document.querySelector('#items');
+ const eodTasks=document.querySelector('#eod-tasks');
+ let eodSelected=new Set();
+ function renderEodTasks(){
+  eodTasks.replaceChildren();
+  if(!items.length){const empty=document.createElement('li');empty.className='eod-empty';empty.textContent='Add routine tasks above, then check off the ones you completed.';eodTasks.append(empty);return}
+  items.forEach(item=>{const row=document.createElement('li');const box=document.createElement('input');box.type='checkbox';box.checked=eodSelected.has(item.id);box.setAttribute('aria-label','Include '+item.text+' in EOD');box.onchange=()=>{if(box.checked)eodSelected.add(item.id);else eodSelected.delete(item.id)};const text=document.createElement('span');text.textContent=item.text;row.append(box,text);eodTasks.append(row)});
+ }
  function render(){
   list.replaceChildren();
   const done=items.filter(x=>x.done).length,pct=items.length?Math.round(done/items.length*100):0;
@@ -17,10 +24,36 @@
   document.querySelector('#percent').textContent=pct+'%';
   document.querySelector('#bar').style.width=pct+'%';
   if(!items.length){const empty=document.createElement('li');empty.textContent='Add your first item to get started.';list.append(empty)}
-  items.forEach(item=>{const row=document.createElement('li');if(item.done)row.className='done';const box=document.createElement('input');box.type='checkbox';box.checked=item.done;box.setAttribute('aria-label','Mark '+item.text+' complete');box.onchange=()=>{item.done=box.checked;save();render()};const label=document.createElement('span');label.textContent=item.text;const del=document.createElement('button');del.type='button';del.textContent='×';del.setAttribute('aria-label','Delete '+item.text);del.onclick=()=>{items=items.filter(x=>x.id!==item.id);save();render()};row.append(box,label,del);list.append(row)});
+  items.forEach(item=>{const row=document.createElement('li');if(item.done)row.className='done';const box=document.createElement('input');box.type='checkbox';box.checked=item.done;box.setAttribute('aria-label','Mark '+item.text+' complete');box.onchange=()=>{item.done=box.checked;save();render();renderEodTasks()};const label=document.createElement('span');label.textContent=item.text;const del=document.createElement('button');del.type='button';del.textContent='x';del.setAttribute('aria-label','Delete '+item.text);del.onclick=()=>{items=items.filter(x=>x.id!==item.id);save();render();renderEodTasks()};row.append(box,label,del);list.append(row)});
+  renderEodTasks();
  }
  document.querySelector('#today').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date());
  document.querySelector('#form').onsubmit=e=>{e.preventDefault();const input=document.querySelector('#new-item'),text=input.value.trim();if(!text)return;items.push({id:Date.now()+'-'+Math.random(),text,done:false});save();render();input.value='';input.focus()};
  document.querySelector('#reset').onclick=()=>{items=items.map(x=>({...x,done:false}));save();render()};
+ const panel=document.querySelector('#eod-panel');
+ document.querySelector('#open-eod').onclick=()=>{eodSelected=new Set(items.filter(item=>item.done).map(item=>item.id));panel.hidden=false;renderEodTasks();panel.scrollIntoView({behavior:'smooth',block:'start'})};
+ document.querySelector('#close-eod').onclick=()=>{panel.hidden=true};
+ const meetingToggle=document.querySelector('#include-meeting');
+ meetingToggle.onchange=()=>{document.querySelector('#meeting-fields').hidden=!meetingToggle.checked};
+ const formattedDate=()=>{const d=new Date();return String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')+'/'+d.getFullYear()};
+ document.querySelector('#generate-eod').onclick=()=>{
+  const bullets=items.filter(item=>eodSelected.has(item.id)).map(item=>'-'+item.text);
+  const lines=['Subject: EOD REPORT_'+formattedDate(),'','Good Day!','','For today\'s task here is what I accomplished:','',...(bullets.length?bullets:['-']),'' ];
+  if(meetingToggle.checked){
+   const title=document.querySelector('#meeting-title').value.trim();
+   const when=document.querySelector('#meeting-when').value.trim();
+   const who=document.querySelector('#meeting-who').value.trim();
+   const where=document.querySelector('#meeting-where').value.trim();
+   lines.push('What: '+(title||'(Meeting title)'),'When: '+(when||'(Date and Time)'),'Who: '+(who||'(Who organized the meeting)'),'Where: '+(where||'(Platform used)'),'');
+  }
+  lines.push('Thank you and Godbless','','Stay Safe and Healthy','','Best Regards,',document.querySelector('#signature-name').value.trim()||'Name',document.querySelector('#signature-department').value.trim()||'Department',document.querySelector('#signature-email').value.trim()||'HSI Gmail');
+  document.querySelector('#eod-output').value=lines.join('\n');
+  document.querySelector('#eod-result').hidden=false;
+ };
+ document.querySelector('#copy-eod').onclick=async()=>{
+  const output=document.querySelector('#eod-output');
+  try{await navigator.clipboard.writeText(output.value)}catch(_){output.select();document.execCommand('copy')}
+  document.querySelector('#copy-status').textContent='Copied to clipboard.';
+ };
  render();
 })();

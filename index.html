@@ -1,1 +1,31 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daily Checklist</title><link rel="stylesheet" href="styles.css"></head><body><main class="app"><header><strong>✓ Daily Checklist</strong><time id="today"></time></header><section class="intro"><p>YOUR DAILY ROUTINE</p><h1>Daily checklist</h1><span>Keep track of what matters today.</span></section><section class="card"><div class="progress"><strong id="progress"></strong><span id="percent"></span></div><div class="track"><div id="bar"></div></div><ul id="items"></ul><form id="form"><input id="new-item" maxlength="160" placeholder="Add a checklist item…" required><button>Add item</button></form><footer><span>Saved on this device</span><button id="reset" type="button">Reset today</button></footer></section><aside>Progress resets automatically when a new day begins.</aside></main><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daily Checklist</title><link rel="stylesheet" href="styles.css"></head>
+<body><main class="app">
+<header><strong>Daily Checklist</strong><time id="today"></time></header>
+<section class="intro"><p>YOUR DAILY ROUTINE</p><h1>Daily checklist</h1><span>Keep track of what matters today.</span></section>
+<section class="card"><div class="progress"><strong id="progress"></strong><span id="percent"></span></div><div class="track"><div id="bar"></div></div><ul id="items"></ul><form id="form"><input id="new-item" maxlength="160" placeholder="Add a checklist item..." required><button>Add item</button></form><footer><span>Saved on this device</span><button id="reset" type="button">Reset today</button></footer></section>
+<section class="eod-launch"><div><h2>End of day report</h2><p>Turn today's completed tasks into an EOD report.</p></div><button id="open-eod" type="button">Create EOD</button></section>
+<section id="eod-panel" class="card eod-panel" hidden>
+ <div class="panel-heading"><div><p class="eyebrow">END OF DAY</p><h2>Create your EOD</h2></div><button id="close-eod" class="close-button" type="button" aria-label="Close EOD form">×</button></div>
+ <p class="help-text">Select the tasks to include as accomplishments. Today's completed tasks are preselected.</p>
+ <div class="eod-form">
+  <label class="field-label">Accomplishments <span>From today's checked tasks</span></label><ul id="eod-tasks" class="eod-tasks"></ul>
+  <label class="toggle-row"><input id="include-meeting" type="checkbox"><span>Include a meeting or activity</span></label>
+  <div id="meeting-fields" class="field-grid" hidden>
+   <label>Meeting title<input id="meeting-title" placeholder="e.g. WebDev Onboarding"></label>
+   <label>Date and time<input id="meeting-when" placeholder="e.g. December 15, 2026 (1:00 PM)"></label>
+   <label>Organizer<input id="meeting-who" placeholder="Who organized it?"></label>
+   <label>Platform<input id="meeting-where" placeholder="e.g. Google Meet"></label>
+  </div>
+  <div class="field-grid signature">
+   <label>Name<input id="signature-name" value="Ozbert Ace Maxeme T. Sales"></label>
+   <label>Department<input id="signature-department" placeholder="Department"></label>
+   <label>HSI Gmail<input id="signature-email" placeholder="HSI Gmail"></label>
+  </div>
+  <button id="generate-eod" class="primary-button" type="button">Generate EOD</button>
+  <div id="eod-result" class="eod-result" hidden><label for="eod-output">Your EOD report</label><textarea id="eod-output" readonly rows="18"></textarea><button id="copy-eod" class="primary-button" type="button">Copy report</button><span id="copy-status" role="status"></span></div>
+ </div>
+</section>
+<aside>Tasks stay in your routine. Checkmarks reset automatically each new day.</aside>
+</main><script src="app.js"></script></body></html>
