@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daily Checklist</title><link rel="stylesheet" href="styles.css"><style>.task-action{border:0;background:none;color:#16856d;font-size:12px;font-weight:600;cursor:pointer}.delete-task{color:#9a625c}.edit-form{display:flex;flex:1;gap:6px}.edit-form input{height:36px;flex:1;min-width:0;padding:0 9px;border:1px solid #dfe6e3;border-radius:7px;font-size:13px}.edit-form button{padding:0 10px;border:0;border-radius:7px;background:#16856d;color:white;font-size:12px;cursor:pointer}.edit-form .cancel-edit{background:#edf1ef;color:#52605c}</style></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daily Checklist</title><link rel="stylesheet" href="styles.css"><style>.task-action{border:0;background:none;color:#16856d;font-size:12px;font-weight:600;cursor:pointer}.delete-task{color:#9a625c}.edit-form{display:flex;flex:1;gap:6px}.edit-form input{height:36px;flex:1;min-width:0;padding:0 9px;border:1px solid #dfe6e3;border-radius:7px;font-size:13px}.edit-form button{padding:0 10px;border:0;border-radius:7px;background:#16856d;color:white;font-size:12px;cursor:pointer}.edit-form .cancel-edit{background:#edf1ef;color:#52605c}.secondary-button,.remove-meeting{height:38px;padding:0 14px;border:1px solid #dfe6e3;border-radius:9px;background:white;color:#16856d;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.secondary-button:hover,.remove-meeting:hover{border-color:#16856d;background:#f4faf7}.meeting-card{padding:14px;border:1px solid #e9eeec;border-radius:11px}.meeting-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.meeting-heading strong{font-size:13px}.remove-meeting{height:32px;padding:0 10px;font-size:12px}</style></head>
 <body><main class="app">
 <header><strong>Daily Checklist</strong><time id="today"></time></header>
 <section class="intro"><p>YOUR DAILY ROUTINE</p><h1>Daily checklist</h1><span>Keep track of what matters today.</span></section>
@@ -12,12 +12,7 @@
  <div class="eod-form">
   <label class="field-label">Accomplishments <span>From today's checked tasks</span></label><ul id="eod-tasks" class="eod-tasks"></ul>
   <label class="toggle-row"><input id="include-meeting" type="checkbox"><span>Include a meeting or activity</span></label>
-  <div id="meeting-fields" class="field-grid" hidden>
-   <label>Meeting title<input id="meeting-title" placeholder="e.g. WebDev Onboarding"></label>
-   <label>Date and time<input id="meeting-when" placeholder="e.g. December 15, 2026 (1:00 PM)"></label>
-   <label>Organizer<input id="meeting-who" placeholder="Who organized it?"></label>
-   <label>Platform<input id="meeting-where" placeholder="e.g. Google Meet"></label>
-  </div>
+  <div id="meeting-fields" hidden><div id="meetings-list"></div><button id="add-meeting" class="primary-button" type="button">Add another meeting</button></div>
   <div class="field-grid signature">
    <label>Name<input id="signature-name" value="Ozbert Ace Maxeme T. Sales"></label>
    <label>Department<input id="signature-department" placeholder="Department"></label>
