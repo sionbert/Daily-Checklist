@@ -32,10 +32,13 @@
   extraList.replaceChildren();
   extraItems.forEach((item,index)=>{
    const row=document.createElement('li');row.className='extra-row';
+   const category=document.createElement('select');category.setAttribute('aria-label','Category for accomplishment '+(index+1));
+   [['','Choose team'],['WebDev','WebDev'],['SysAd','SysAd']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;category.append(option)});
+   category.value=item.category||'';category.onchange=()=>{item.category=category.value;saveExtras()};
    const input=document.createElement('input');input.type='text';input.maxLength=200;input.value=item.text;input.placeholder='What else did you accomplish?';input.setAttribute('aria-label','Additional accomplishment '+(index+1));
    input.oninput=()=>{item.text=input.value;saveExtras()};
    const remove=document.createElement('button');remove.type='button';remove.className='remove-meeting';remove.textContent='Remove';remove.setAttribute('aria-label','Remove accomplishment '+(index+1));remove.onclick=()=>{extraItems=extraItems.filter(candidate=>candidate.id!==item.id);saveExtras();renderExtras()};
-   row.append(input,remove);extraList.append(row);
+   row.append(category,input,remove);extraList.append(row);
   });
  }
  document.querySelector('#add-extra').onclick=()=>{
@@ -54,6 +57,10 @@
   const remove=document.createElement('button');remove.type='button';remove.className='remove-meeting';remove.textContent='Remove';remove.onclick=()=>{card.remove();renumber()};
   heading.append(title,remove);
   const grid=document.createElement('div');grid.className='field-grid';
+  const teamLabel=document.createElement('label');teamLabel.textContent='Team (optional)';
+  const teamSelect=document.createElement('select');teamSelect.dataset.meetingField='team';
+  [['','No team'],['WebDev','WebDev'],['SysAd','SysAd']].forEach(([value,labelText])=>{const option=document.createElement('option');option.value=value;option.textContent=labelText;teamSelect.append(option)});
+  teamLabel.append(teamSelect);grid.append(teamLabel);
   [['title','Meeting title','e.g. WebDev Onboarding'],['when','Date and time','e.g. December 15, 2026 (1:00 PM)'],['who','Organizer','Who organized it?'],['where','Platform','e.g. Google Meet']].forEach(([name,labelText,placeholder])=>{
    const label=document.createElement('label');label.textContent=labelText;
    const input=document.createElement('input');input.type='text';input.dataset.meetingField=name;input.placeholder=placeholder;
@@ -67,11 +74,13 @@
  document.querySelector('#generate-eod').onclick=()=>{
   const meetings=meetingToggle.checked?[...meetingsList.children].map(card=>{
    const value=name=>card.querySelector('[data-meeting-field="'+name+'"]').value.trim();
-   return {title:value('title'),when:value('when'),who:value('who'),where:value('where')};
+   return {title:value('title'),when:value('when'),who:value('who'),where:value('where'),team:value('team')};
   }):[];
-  const taskBullets=items.filter(item=>selected.has(item.id)).map(item=>'-'+item.text);
-  const extraBullets=extraItems.map(item=>item.text.trim()).filter(Boolean).map(text=>'-'+text);
-  const meetingBullets=meetings.filter(meeting=>meeting.title).map(meeting=>'-Attended '+meeting.title);
+  const taskBullets=items.filter(item=>selected.has(item.id)).map(item=>'- '+item.text);
+  const filledExtras=extraItems.filter(item=>item.text.trim());
+  const orderedExtras=filledExtras.filter(item=>!item.category).concat(filledExtras.filter(item=>item.category));
+  const extraBullets=orderedExtras.map(item=>item.category?'- '+item.category+' | '+item.text.trim():'- '+item.text.trim());
+  const meetingBullets=meetings.filter(meeting=>meeting.title).map(meeting=>meeting.team?'- '+meeting.team+' | Attended '+meeting.title:'- Attended '+meeting.title);
   const bullets=taskBullets.concat(extraBullets,meetingBullets);
   const lines=[
    'To: shanellashleychico.hs@gmail.com',
