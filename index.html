@@ -1,26 +1,29 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daily Checklist</title><link rel="stylesheet" href="styles.css"><style>.task-action{border:0;background:none;color:#16856d;font-size:12px;font-weight:600;cursor:pointer}.delete-task{color:#9a625c}.edit-form{display:flex;flex:1;gap:6px}.edit-form input{height:36px;flex:1;min-width:0;padding:0 9px;border:1px solid #dfe6e3;border-radius:7px;font-size:13px}.edit-form button{padding:0 10px;border:0;border-radius:7px;background:#16856d;color:white;font-size:12px;cursor:pointer}.edit-form .cancel-edit{background:#edf1ef;color:#52605c}.secondary-button,.remove-meeting{height:38px;padding:0 14px;border:1px solid #dfe6e3;border-radius:9px;background:white;color:#16856d;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.secondary-button:hover,.remove-meeting:hover{border-color:#16856d;background:#f4faf7}.meeting-card{padding:14px;border:1px solid #e9eeec;border-radius:11px}.meeting-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.meeting-heading strong{font-size:13px}.remove-meeting{height:32px;padding:0 10px;font-size:12px}</style></head>
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Daily Checklist</title>
+ <link rel="stylesheet" href="styles.css">
+ <style>
+  .task-action{border:0;background:none;color:#16856d;font-size:12px;font-weight:600;cursor:pointer}
+  .delete-task{color:#9a625c}
+  .edit-form{display:flex;flex:1;gap:6px}
+  .edit-form input{height:36px;flex:1;min-width:0;padding:0 9px;border:1px solid #dfe6e3;border-radius:7px;font-size:13px}
+  .edit-form button{padding:0 10px;border:0;border-radius:7px;background:#16856d;color:white;font-size:12px;cursor:pointer}
+  .edit-form .cancel-edit{background:#edf1ef;color:#52605c}
+ </style>
+</head>
 <body><main class="app">
-<header><strong>Daily Checklist</strong><time id="today"></time></header>
-<section class="intro"><p>YOUR DAILY ROUTINE</p><h1>Daily checklist</h1><span>Keep track of what matters today.</span></section>
-<section class="card"><div class="progress"><strong id="progress"></strong><span id="percent"></span></div><div class="track"><div id="bar"></div></div><ul id="items"></ul><form id="form"><input id="new-item" maxlength="160" placeholder="Add a checklist item..." required><button>Add item</button></form><footer><span>Saved on this device</span><button id="reset" type="button">Reset today</button></footer></section>
-<section class="eod-launch"><div><h2>End of day report</h2><p>Turn today's completed tasks into an EOD report.</p></div><button id="open-eod" type="button">Create EOD</button></section>
-<section id="eod-panel" class="card eod-panel" hidden>
- <div class="panel-heading"><div><p class="eyebrow">END OF DAY</p><h2>Create your EOD</h2></div><button id="close-eod" class="close-button" type="button" aria-label="Close EOD form">×</button></div>
- <p class="help-text">Select the tasks to include as accomplishments. Today's completed tasks are preselected.</p>
- <div class="eod-form">
-  <label class="field-label">Accomplishments <span>From today's checked tasks</span></label><ul id="eod-tasks" class="eod-tasks"></ul>
-  <label class="toggle-row"><input id="include-meeting" type="checkbox"><span>Include a meeting or activity</span></label>
-  <div id="meeting-fields" hidden><div id="meetings-list"></div><button id="add-meeting" class="primary-button" type="button">Add another meeting</button></div>
-  <div class="field-grid signature">
-   <label>Name<input id="signature-name" value="Ozbert Ace Maxeme T. Sales"></label>
-   <label>Department<input id="signature-department" placeholder="Department"></label>
-   <label>HSI Gmail<input id="signature-email" placeholder="HSI Gmail"></label>
-  </div>
-  <button id="generate-eod" class="primary-button" type="button">Generate EOD</button>
-  <div id="eod-result" class="eod-result" hidden><label for="eod-output">Your EOD report</label><textarea id="eod-output" readonly rows="18"></textarea><button id="copy-eod" class="primary-button" type="button">Copy report</button><span id="copy-status" role="status"></span></div>
- </div>
-</section>
-<aside>Tasks stay in your routine. Checkmarks reset automatically each new day.</aside>
+ <header><strong>Daily Checklist</strong><time id="today"></time></header>
+ <section class="intro"><p>YOUR DAILY ROUTINE</p><h1>Daily checklist</h1><span>Keep track of what matters today.</span></section>
+ <section class="card">
+  <div class="progress"><strong id="progress"></strong><span id="percent"></span></div>
+  <div class="track"><div id="bar"></div></div>
+  <ul id="items"></ul>
+  <form id="form"><input id="new-item" maxlength="160" placeholder="Add a checklist item..." required><button>Add item</button></form>
+  <footer><span>Saved on this device</span><button id="reset" type="button">Reset today</button></footer>
+ </section>
+ <section class="eod-launch"><div><h2>End of day report</h2><p>Turn today's completed tasks into an EOD report.</p></div><button id="open-eod" type="button">Create EOD</button></section>
+ <aside>Tasks stay in your routine. Checkmarks reset automatically each new day.</aside>
 </main><script src="app.js"></script></body></html>

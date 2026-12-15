@@ -1,0 +1,59 @@
+(() => {
+ const key='daily-checklist-v1';
+ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ let items=[];
+ try{
+  const passed=new URLSearchParams(location.search).get('tasks');
+  if(passed){const parsed=JSON.parse(passed);if(Array.isArray(parsed))items=parsed}
+  else{
+   const saved=JSON.parse(localStorage.getItem(key));
+   if(saved&&Array.isArray(saved.items))items=saved.items.map(item=>({...item,done:saved.date===today()&&item.done===true}));
+  }
+ }catch(_){}
+ const selected=new Set(items.filter(item=>item.done).map(item=>item.id));
+ const taskList=document.querySelector('#eod-tasks');
+ if(!items.length){const empty=document.createElement('li');empty.className='eod-empty';empty.textContent='Your routine is empty. Add tasks on the checklist page.';taskList.append(empty)}
+ items.forEach(item=>{
+  const row=document.createElement('li'),box=document.createElement('input'),text=document.createElement('span');
+  box.type='checkbox';box.checked=selected.has(item.id);box.setAttribute('aria-label','Include '+item.text+' in EOD');
+  box.onchange=()=>{if(box.checked)selected.add(item.id);else selected.delete(item.id)};
+  text.textContent=item.text;row.append(box,text);taskList.append(row);
+ });
+ const meetingToggle=document.querySelector('#include-meeting');
+ const meetingFields=document.querySelector('#meeting-fields');
+ const meetingsList=document.querySelector('#meetings-list');
+ function renumber(){[...meetingsList.querySelectorAll('.meeting-heading strong')].forEach((el,index)=>el.textContent='Meeting '+(index+1))}
+ function addMeeting(){
+  const card=document.createElement('div');card.className='meeting-card';
+  const heading=document.createElement('div');heading.className='meeting-heading';
+  const title=document.createElement('strong');title.textContent='Meeting '+(meetingsList.children.length+1);
+  const remove=document.createElement('button');remove.type='button';remove.className='remove-meeting';remove.textContent='Remove';remove.onclick=()=>{card.remove();renumber()};
+  heading.append(title,remove);
+  const grid=document.createElement('div');grid.className='field-grid';
+  [['title','Meeting title','e.g. WebDev Onboarding'],['when','Date and time','e.g. December 15, 2026 (1:00 PM)'],['who','Organizer','Who organized it?'],['where','Platform','e.g. Google Meet']].forEach(([name,labelText,placeholder])=>{
+   const label=document.createElement('label');label.textContent=labelText;
+   const input=document.createElement('input');input.type='text';input.dataset.meetingField=name;input.placeholder=placeholder;
+   label.append(input);grid.append(label);
+  });
+  card.append(heading,grid);meetingsList.append(card);
+ }
+ meetingToggle.onchange=()=>{meetingFields.hidden=!meetingToggle.checked;if(meetingToggle.checked&&!meetingsList.children.length)addMeeting()};
+ document.querySelector('#add-meeting').onclick=addMeeting;
+ const reportDate=()=>{const d=new Date();return String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')+'/'+d.getFullYear()};
+ document.querySelector('#generate-eod').onclick=()=>{
+  const bullets=items.filter(item=>selected.has(item.id)).map(item=>'-'+item.text);
+  const lines=['Subject: EOD REPORT_'+reportDate(),'','Good Day!','','For today\'s task here is what I accomplished:','',...(bullets.length?bullets:['-']),''];
+  if(meetingToggle.checked)[...meetingsList.children].forEach(card=>{
+   const value=name=>card.querySelector('[data-meeting-field="'+name+'"]').value.trim();
+   lines.push('What: '+(value('title')||'(Meeting title)'),'When: '+(value('when')||'(Date and Time)'),'Who: '+(value('who')||'(Who organized the meeting)'),'Where: '+(value('where')||'(Platform used)'),'');
+  });
+  lines.push('Thank you and Godbless','','Stay Safe and Healthy','','Best Regards,',document.querySelector('#signature-name').value.trim()||'Name',document.querySelector('#signature-department').value.trim()||'Department',document.querySelector('#signature-email').value.trim()||'HSI Gmail');
+  document.querySelector('#eod-output').value=lines.join('\n');
+  document.querySelector('#eod-result').hidden=false;
+ };
+ document.querySelector('#copy-eod').onclick=async()=>{
+  const output=document.querySelector('#eod-output');
+  try{await navigator.clipboard.writeText(output.value)}catch(_){output.select();document.execCommand('copy')}
+  document.querySelector('#copy-status').textContent='Copied to clipboard.';
+ };
+})();

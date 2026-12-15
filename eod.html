@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Create EOD - Daily Checklist</title>
+ <link rel="stylesheet" href="styles.css">
+ <style>
+  .back-link{display:inline-block;margin-bottom:22px;color:#16856d;text-decoration:none;font-size:13px;font-weight:600}
+  .back-link:hover{text-decoration:underline}
+  .meeting-card{padding:14px;border:1px solid #e9eeec;border-radius:11px;margin:10px 0}
+  .meeting-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .meeting-heading strong{font-size:13px}
+  .remove-meeting{border:0;background:none;color:#9a625c;font-size:12px;font-weight:600;cursor:pointer}
+  .eod-form{display:grid;gap:16px;margin-top:20px}
+  .field-label{font-size:13px;font-weight:700}
+  .field-label span{display:block;margin-top:4px;color:#78837f;font-size:11px;font-weight:400}
+  .eod-tasks{margin:0}
+  .eod-tasks li{margin:6px 0}
+  .eod-tasks li input{cursor:pointer}
+  .eod-empty{color:#78837f}
+  .toggle-row{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600}
+  .toggle-row input{accent-color:#16856d;width:17px;height:17px}
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .field-grid label{display:grid;gap:6px;font-size:12px;font-weight:600}
+  .field-grid input{height:40px;padding:0 10px;border:1px solid #dfe6e3;border-radius:8px;font:inherit;font-size:13px}
+  .signature{padding-top:13px;border-top:1px solid #e9eeec}
+  .primary-button{height:42px;justify-self:start;border:0;border-radius:9px;background:#16856d;color:white;padding:0 16px;font-weight:bold;cursor:pointer}
+  .eod-result{display:grid;gap:9px;padding-top:15px;border-top:1px solid #e9eeec}
+  .eod-result label{font-size:13px;font-weight:700}
+  .eod-result textarea{width:100%;resize:vertical;padding:12px;border:1px solid #dfe6e3;border-radius:9px;font:13px/1.6 "Segoe UI",Arial,sans-serif;white-space:pre-wrap}
+  #copy-status{color:#16856d;font-size:12px}
+  .help-text{color:#78837f;font-size:13px;line-height:1.5}
+  [hidden]{display:none!important}
+  @media(max-width:500px){.field-grid{grid-template-columns:1fr}.card{padding:18px}}
+ </style>
+</head>
+<body><main class="app">
+ <a class="back-link" href="index.html">← Back to checklist</a>
+ <section class="intro" style="padding-top:20px"><p>END OF DAY</p><h1>Create your EOD</h1><span>Prepare a report from today's completed routine tasks.</span></section>
+ <section class="card">
+  <div class="eod-form">
+   <label class="field-label">Accomplishments <span>Select the tasks to include. Today's completed tasks are preselected.</span></label>
+   <ul id="eod-tasks" class="eod-tasks"></ul>
+   <label class="toggle-row"><input id="include-meeting" type="checkbox"><span>Include a meeting or activity</span></label>
+   <div id="meeting-fields" hidden><div id="meetings-list"></div><button id="add-meeting" class="primary-button" type="button">Add another meeting</button></div>
+   <div class="field-grid signature">
+    <label>Name<input id="signature-name" value="Ozbert Ace Maxeme T. Sales"></label>
+    <label>Department<input id="signature-department" placeholder="Department"></label>
+    <label>HSI Gmail<input id="signature-email" placeholder="HSI Gmail"></label>
+   </div>
+   <button id="generate-eod" class="primary-button" type="button">Generate EOD</button>
+   <div id="eod-result" class="eod-result" hidden><label for="eod-output">Your EOD report</label><textarea id="eod-output" readonly rows="18"></textarea><button id="copy-eod" class="primary-button" type="button">Copy report</button><span id="copy-status" role="status"></span></div>
+  </div>
+ </section>
+</main><script src="eod.js"></script></body></html>

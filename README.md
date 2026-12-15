@@ -12,4 +12,6 @@ Double-click **Open Daily Checklist.bat**. To create a desktop icon, right-click
 2. Copy the **Daily Checklist** desktop shortcut into the Startup folder.
 
 Windows will open the checklist each time you sign in. The same desktop shortcut opens it whenever you click it.
+
+Select **Create EOD** on the checklist page to open the report on its own page. Use **Back to checklist** to return.
     
