@@ -4,7 +4,7 @@ A small routine checklist that opens in your browser and saves items on this lap
 
 ## Open it
 
-Double-click **Open Daily Checklist.bat**. To create a desktop icon, right-click it and choose **Show more options → Send to → Desktop (create shortcut)**. Rename the shortcut to **Daily Checklist**.
+Double-click **Open Daily Checklist.bat**. To create a desktop icon, right-click the batch file and choose **Show more options → Send to → Desktop (create shortcut)**. Rename the shortcut to **Daily Checklist**.
 
 ## Open when Windows starts
 
