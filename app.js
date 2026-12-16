@@ -9,6 +9,11 @@
  let activeDate=date();
  const save=()=>localStorage.setItem(key,JSON.stringify({date:date(),items}));
  const list=document.querySelector('#items');
+ function moveItem(item,index){
+  const from=items.indexOf(item);
+  if(from<0||index<0||index>=items.length||from===index)return;
+  items.splice(from,1);items.splice(index,0,item);save();render();
+ }
  function render(){
   list.replaceChildren();
   const done=items.filter(x=>x.done).length,pct=items.length?Math.round(done/items.length*100):0;
@@ -16,8 +21,27 @@
   document.querySelector('#percent').textContent=pct+'%';
   document.querySelector('#bar').style.width=pct+'%';
   if(!items.length){const empty=document.createElement('li');empty.textContent='Add your first item to get started.';list.append(empty)}
-  items.forEach(item=>{
+  items.forEach((item,index)=>{
    const row=document.createElement('li');if(item.done)row.className='done';
+   row.dataset.taskId=item.id;
+   const drag=document.createElement('button');drag.type='button';drag.className='drag-handle';drag.textContent='⋮⋮';drag.draggable=true;drag.title='Drag to rearrange';drag.setAttribute('aria-label','Drag to rearrange '+item.text);
+   drag.addEventListener('dragstart',event=>{event.dataTransfer.setData('text/plain',item.id);event.dataTransfer.effectAllowed='move';row.classList.add('is-dragging')});
+   drag.addEventListener('dragend',()=>{row.classList.remove('is-dragging');list.querySelectorAll('.drag-over').forEach(el=>el.classList.remove('drag-over'))});
+   row.addEventListener('dragover',event=>{event.preventDefault();event.dataTransfer.dropEffect='move';row.classList.add('drag-over')});
+   row.addEventListener('dragleave',event=>{if(!row.contains(event.relatedTarget))row.classList.remove('drag-over')});
+   row.addEventListener('drop',event=>{
+    event.preventDefault();row.classList.remove('drag-over');
+    const draggedId=event.dataTransfer.getData('text/plain');
+    const draggedItem=items.find(candidate=>candidate.id===draggedId);
+    let targetIndex=items.indexOf(item),fromIndex=items.indexOf(draggedItem);
+    if(!draggedItem||fromIndex===targetIndex)return;
+    if(fromIndex<targetIndex)targetIndex--;
+    moveItem(draggedItem,targetIndex);
+   });
+   const order=document.createElement('div');order.className='order-controls';
+   const up=document.createElement('button');up.type='button';up.className='move-button';up.textContent='↑';up.title='Move up';up.setAttribute('aria-label','Move '+item.text+' up');up.disabled=index===0;up.onclick=()=>moveItem(item,index-1);
+   const down=document.createElement('button');down.type='button';down.className='move-button';down.textContent='↓';down.title='Move down';down.setAttribute('aria-label','Move '+item.text+' down');down.disabled=index===items.length-1;down.onclick=()=>moveItem(item,index+1);
+   order.append(up,down);
    const box=document.createElement('input');box.type='checkbox';box.checked=item.done;box.setAttribute('aria-label','Mark '+item.text+' complete');box.onchange=()=>{item.done=box.checked;save();render()};
    const label=document.createElement('span');label.textContent=item.text;
    const edit=document.createElement('button');edit.type='button';edit.className='task-action';edit.textContent='Edit';edit.setAttribute('aria-label','Edit '+item.text);
@@ -31,7 +55,7 @@
     row.replaceChildren(box,editor);field.focus();field.select();
    };
    const del=document.createElement('button');del.type='button';del.className='task-action delete-task';del.textContent='Delete';del.setAttribute('aria-label','Delete '+item.text);del.onclick=()=>{items=items.filter(x=>x.id!==item.id);save();render()};
-   row.append(box,label,edit,del);list.append(row);
+   row.append(drag,box,label,order,edit,del);list.append(row);
   });
  }
  function refreshNewDay(){

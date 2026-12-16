@@ -28,14 +28,23 @@ header { font-size:13px; color:var(--muted); }
 .intro span,footer,aside,.help-text { color:var(--muted); }
 .intro time { display:block; margin-top:20px; color:var(--muted); font-size:13px; }
 .card { padding:25px; border:1px solid var(--border-soft); border-radius:16px; background:var(--surface); box-shadow:0 14px 38px #0005; }
+.reorder-hint { margin:0 0 18px; color:var(--muted-dim); font-size:12px; }
 .progress { font-size:14px; }
 .progress span { color:#8db0d6; font-weight:bold; }
 .track { height:6px; margin:16px 0; overflow:hidden; border-radius:5px; background:#1b293c; }
 #bar { width:0; height:100%; border-radius:5px; background:var(--blue); transition:width .2s; }
 ul { margin:0 0 16px; padding:0; list-style:none; }
 li { display:flex; align-items:center; gap:12px; margin:8px 0; padding:12px; border:1px solid var(--border-soft); border-radius:10px; background:#111b2a; font-size:14px; }
+li.drag-over { border-color:var(--blue); background:#17263a; }
+li.is-dragging { opacity:.45; }
 li input[type="checkbox"] { width:18px; height:18px; flex:none; accent-color:#6d93bd; }
 li span { flex:1; }
+li .drag-handle { flex:none; padding:2px; color:var(--muted-dim); cursor:grab; touch-action:none; }
+li .drag-handle:active { cursor:grabbing; }
+.order-controls { display:flex; flex:none; gap:2px; }
+.move-button { width:24px; height:26px; padding:0; border-radius:5px; color:#8db0d6; font-size:15px; }
+.move-button:hover:not(:disabled) { background:var(--blue-soft); color:#c2d8ef; }
+.move-button:disabled { opacity:.3; cursor:default; }
 li.done span { color:var(--muted-dim); text-decoration:line-through; }
 li button,footer button { border:0; background:none; color:var(--muted); cursor:pointer; }
 form { display:flex; gap:9px; }
