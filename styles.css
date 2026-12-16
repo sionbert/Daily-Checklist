@@ -35,6 +35,10 @@ header { font-size:13px; color:var(--muted); }
 #bar { width:0; height:100%; border-radius:5px; background:var(--blue); transition:width .2s; }
 ul { margin:0 0 16px; padding:0; list-style:none; }
 li { display:flex; align-items:center; gap:12px; margin:8px 0; padding:12px; border:1px solid var(--border-soft); border-radius:10px; background:#111b2a; font-size:14px; }
+li.team-webdev { border-color:#168cff; background:#0c223b; box-shadow:inset 3px 0 #168cff; }
+li.team-webdev .task-team { border-color:#168cff; color:#62b4ff; }
+li.team-sysad { border-color:#25d366; background:#10271d; box-shadow:inset 3px 0 #25d366; }
+li.team-sysad .task-team { border-color:#25d366; color:#62e991; }
 li.drag-over { border-color:var(--blue); background:#17263a; }
 li.is-dragging { opacity:.45; }
 li input[type="checkbox"] { width:18px; height:18px; flex:none; accent-color:#6d93bd; }

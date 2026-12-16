@@ -22,7 +22,10 @@
   document.querySelector('#bar').style.width=pct+'%';
   if(!items.length){const empty=document.createElement('li');empty.textContent='Add your first item to get started.';list.append(empty)}
   items.forEach((item,index)=>{
-   const row=document.createElement('li');if(item.done)row.className='done';
+   const row=document.createElement('li');
+   if(item.done)row.classList.add('done');
+   if(item.team==='WebDev')row.classList.add('team-webdev');
+   if(item.team==='SysAd')row.classList.add('team-sysad');
    row.dataset.taskId=item.id;
    const drag=document.createElement('button');drag.type='button';drag.className='drag-handle';drag.textContent='⋮⋮';drag.draggable=true;drag.title='Drag to rearrange';drag.setAttribute('aria-label','Drag to rearrange '+item.text);
    drag.addEventListener('dragstart',event=>{event.dataTransfer.setData('text/plain',item.id);event.dataTransfer.effectAllowed='move';row.classList.add('is-dragging')});
@@ -47,7 +50,7 @@
    const team=document.createElement('select');team.className='task-team';team.setAttribute('aria-label','Team for '+item.text);
    [['','No team'],['WebDev','WebDev'],['SysAd','SysAd']].forEach(([value,title])=>{const option=document.createElement('option');option.value=value;option.textContent=title;team.append(option)});
    team.value=item.team||'';
-   team.onchange=()=>{item.team=team.value;save()};
+   team.onchange=()=>{item.team=team.value;save();render()};
    const edit=document.createElement('button');edit.type='button';edit.className='task-action';edit.textContent='Edit';edit.setAttribute('aria-label','Edit '+item.text);
    edit.onclick=()=>{
     const editor=document.createElement('form');editor.className='edit-form';
