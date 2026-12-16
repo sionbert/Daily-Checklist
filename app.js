@@ -44,6 +44,10 @@
    order.append(up,down);
    const box=document.createElement('input');box.type='checkbox';box.checked=item.done;box.setAttribute('aria-label','Mark '+item.text+' complete');box.onchange=()=>{item.done=box.checked;save();render()};
    const label=document.createElement('span');label.textContent=item.text;
+   const team=document.createElement('select');team.className='task-team';team.setAttribute('aria-label','Team for '+item.text);
+   [['','No team'],['WebDev','WebDev'],['SysAd','SysAd']].forEach(([value,title])=>{const option=document.createElement('option');option.value=value;option.textContent=title;team.append(option)});
+   team.value=item.team||'';
+   team.onchange=()=>{item.team=team.value;save()};
    const edit=document.createElement('button');edit.type='button';edit.className='task-action';edit.textContent='Edit';edit.setAttribute('aria-label','Edit '+item.text);
    edit.onclick=()=>{
     const editor=document.createElement('form');editor.className='edit-form';
@@ -55,7 +59,7 @@
     row.replaceChildren(box,editor);field.focus();field.select();
    };
    const del=document.createElement('button');del.type='button';del.className='task-action delete-task';del.textContent='Delete';del.setAttribute('aria-label','Delete '+item.text);del.onclick=()=>{items=items.filter(x=>x.id!==item.id);save();render()};
-   row.append(drag,box,label,order,edit,del);list.append(row);
+   row.append(drag,box,label,team,order,edit,del);list.append(row);
   });
  }
  function refreshNewDay(){

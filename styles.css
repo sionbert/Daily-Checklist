@@ -39,6 +39,8 @@ li.drag-over { border-color:var(--blue); background:#17263a; }
 li.is-dragging { opacity:.45; }
 li input[type="checkbox"] { width:18px; height:18px; flex:none; accent-color:#6d93bd; }
 li span { flex:1; }
+li .task-team { width:94px; flex:none; padding:5px 6px; border:1px solid var(--border); border-radius:7px; background:var(--surface-input); color:var(--muted); font:11px "Segoe UI",Arial,sans-serif; }
+li .task-team:focus { border-color:var(--blue); outline:none; }
 li .drag-handle { flex:none; padding:2px; color:var(--muted-dim); cursor:grab; touch-action:none; }
 li .drag-handle:active { cursor:grabbing; }
 .order-controls { display:flex; flex:none; gap:2px; }
@@ -106,6 +108,8 @@ aside { padding:20px; color:var(--muted-dim); font-size:11px; text-align:center;
  .intro { padding-top:48px; }
  .intro h1 { font-size:34px; }
  .card { padding:18px; }
+ li { gap:8px; }
+ li .task-team { width:82px; }
  form { flex-wrap:wrap; }
  form input { flex-basis:100%; }
  form button { height:40px; margin-left:auto; }

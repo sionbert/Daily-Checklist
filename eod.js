@@ -76,7 +76,7 @@
    const value=name=>card.querySelector('[data-meeting-field="'+name+'"]').value.trim();
    return {title:value('title'),when:value('when'),who:value('who'),where:value('where'),team:value('team')};
   }):[];
-  const taskBullets=items.filter(item=>selected.has(item.id)).map(item=>'- '+item.text);
+  const taskBullets=items.filter(item=>selected.has(item.id)).map(item=>item.team?'- '+item.team+' | '+item.text:'- '+item.text);
   const filledExtras=extraItems.filter(item=>item.text.trim());
   const orderedExtras=filledExtras.filter(item=>!item.category).concat(filledExtras.filter(item=>item.category));
   const extraBullets=orderedExtras.map(item=>item.category?'- '+item.category+' | '+item.text.trim():'- '+item.text.trim());
