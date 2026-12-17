@@ -25,11 +25,23 @@
   <p class="eyebrow">ON SITE</p>
   <div class="wfh-message"><p>Good morning, present - OnSite (Ozbert Ace Maxeme T. Sales)</p><button class="copy-message" type="button">Copy</button></div>
   <div class="wfh-message"><p>#TIme-in_Ozbert Ace Maxeme T. Sales - OnSite</p><button class="copy-message" type="button">Copy</button></div>
+  <p class="eyebrow">OTHERS</p>
+  <div class="wfh-message"><p class="others-message"></p><button class="copy-message" type="button">Copy</button></div>
  </aside>
  <section class="eod-launch"><div><h2>End of day report</h2><p>Turn today's completed tasks into an EOD report.</p></div><button id="open-eod" type="button">Create EOD</button></section>
  </div>
  </div>
 </main><script src="app.js"></script><script>
+ const reportDate=()=>{const d=new Date();return String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')+'/'+d.getFullYear()};
+ document.querySelector('.others-message').textContent=[
+  'Ozbert Ace Maxeme T. Sales',
+  '('+reportDate()+')',
+  '',
+  '-Number of Posts: 1',
+  '-Total Referral: 0',
+  '-Error Encountered: none',
+  '-Device Used: Android'
+ ].join('\n');
  document.querySelectorAll('.copy-message').forEach(button=>button.addEventListener('click',async()=>{
   const message=button.previousElementSibling.textContent;
   try{
