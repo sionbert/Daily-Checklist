@@ -17,6 +17,7 @@
   <form id="form"><input id="new-item" maxlength="160" placeholder="Add a checklist item..." required><button>Add item</button></form>
   <footer><span>Saved on this device</span><button id="reset" type="button">Reset today</button></footer>
  </section>
+ <div class="side-column">
  <aside class="wfh-card" aria-label="Work from home updates">
   <p class="eyebrow">WORK FROM HOME</p>
   <div class="wfh-message"><p>Good morning, present - WFH (Ozbert Ace Maxeme T. Sales)</p><button class="copy-message" type="button">Copy</button></div>
@@ -25,8 +26,9 @@
   <div class="wfh-message"><p>Good morning, present - OnSite (Ozbert Ace Maxeme T. Sales)</p><button class="copy-message" type="button">Copy</button></div>
   <div class="wfh-message"><p>#TIme-in_Ozbert Ace Maxeme T. Sales - OnSite</p><button class="copy-message" type="button">Copy</button></div>
  </aside>
- </div>
  <section class="eod-launch"><div><h2>End of day report</h2><p>Turn today's completed tasks into an EOD report.</p></div><button id="open-eod" type="button">Create EOD</button></section>
+ </div>
+ </div>
 </main><script src="app.js"></script><script>
  document.querySelectorAll('.copy-message').forEach(button=>button.addEventListener('click',async()=>{
   const message=button.previousElementSibling.textContent;

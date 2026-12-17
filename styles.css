@@ -29,6 +29,7 @@ header { font-size:13px; color:var(--muted); }
 .intro time { display:block; margin-top:20px; color:var(--muted); font-size:13px; }
 .card { padding:25px; border:1px solid var(--border-soft); border-radius:16px; background:var(--surface); box-shadow:0 14px 38px #0005; }
 .dashboard-grid { display:grid; grid-template-columns:minmax(0, 760px) minmax(240px, 1fr); align-items:start; gap:20px; }
+.side-column { display:grid; align-content:start; gap:20px; min-width:0; }
 .wfh-card { min-width:0; padding:22px; border:1px solid var(--border-soft); border-radius:16px; background:var(--surface); box-shadow:0 14px 38px #0005; color:var(--text); font-size:14px; line-height:1.55; }
 .wfh-card .eyebrow { margin:0 0 18px; }
 .wfh-message { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding:8px 10px 8px 13px; border:1px solid var(--border-soft); border-radius:10px; background:#111b2a; }
@@ -70,10 +71,10 @@ form button:hover,.primary-button:hover,.eod-launch>button:hover { background:#3
 button:disabled { opacity:.55; cursor:wait; }
 footer { margin-top:18px; padding-top:15px; border-top:1px solid var(--border-soft); color:var(--muted); font-size:11px; }
 aside { padding:20px; color:var(--muted-dim); font-size:11px; text-align:center; }
-.eod-launch { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:20px; padding:20px 24px; border:1px solid var(--border-soft); border-radius:14px; background:var(--surface); }
+.eod-launch { display:flex; flex-direction:column; align-items:stretch; justify-content:space-between; gap:16px; margin-top:0; padding:20px 24px; border:1px solid var(--border-soft); border-radius:14px; background:var(--surface); }
 .eod-launch h2,.panel-heading h2 { margin:0; color:var(--text); font-size:19px; }
 .eod-launch p { margin:6px 0 0; color:var(--muted); font-size:13px; }
-.eod-launch>button { white-space:nowrap; }
+.eod-launch>button { width:100%; white-space:nowrap; }
 .task-action { border:0; background:none; color:#8db0d6; font-size:12px; font-weight:600; cursor:pointer; }
 .task-action:hover { color:#bfd7f0; }
 .delete-task,.remove-meeting { color:var(--danger); }
@@ -121,6 +122,7 @@ aside { padding:20px; color:var(--muted-dim); font-size:11px; text-align:center;
  .intro h1 { font-size:34px; }
  .card { padding:18px; }
  .dashboard-grid { grid-template-columns:minmax(0,1fr); }
+ .side-column { grid-column:1; }
  .wfh-card { padding:18px; }
  li { gap:8px; }
  li .task-team { width:82px; }
