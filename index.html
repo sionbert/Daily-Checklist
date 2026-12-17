@@ -8,6 +8,7 @@
 </head>
 <body><main class="app">
  <section class="intro"><p>YOUR DAILY ROUTINE</p><h1>Daily checklist</h1><time id="today"></time></section>
+ <div class="dashboard-grid">
  <section class="card">
   <p class="reorder-hint">Drag tasks or use the arrows to rearrange your routine.</p>
   <div class="progress"><strong id="progress"></strong><span id="percent"></span></div>
@@ -16,5 +17,26 @@
   <form id="form"><input id="new-item" maxlength="160" placeholder="Add a checklist item..." required><button>Add item</button></form>
   <footer><span>Saved on this device</span><button id="reset" type="button">Reset today</button></footer>
  </section>
+ <aside class="wfh-card" aria-label="Work from home updates">
+  <p class="eyebrow">WORK FROM HOME</p>
+  <div class="wfh-message"><p>Good morning, present - WFH (Ozbert Ace Maxeme T. Sales)</p><button class="copy-message" type="button">Copy</button></div>
+  <div class="wfh-message"><p>#TIme-in_Ozbert Ace Maxeme T. Sales - WFH</p><button class="copy-message" type="button">Copy</button></div>
+  <p class="eyebrow">ON SITE</p>
+  <div class="wfh-message"><p>Good morning, present - OnSite (Ozbert Ace Maxeme T. Sales)</p><button class="copy-message" type="button">Copy</button></div>
+  <div class="wfh-message"><p>#TIme-in_Ozbert Ace Maxeme T. Sales - OnSite</p><button class="copy-message" type="button">Copy</button></div>
+ </aside>
+ </div>
  <section class="eod-launch"><div><h2>End of day report</h2><p>Turn today's completed tasks into an EOD report.</p></div><button id="open-eod" type="button">Create EOD</button></section>
-</main><script src="app.js"></script></body></html>
+</main><script src="app.js"></script><script>
+ document.querySelectorAll('.copy-message').forEach(button=>button.addEventListener('click',async()=>{
+  const message=button.previousElementSibling.textContent;
+  try{
+   if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(message);
+   else{
+    const field=document.createElement('textarea');field.value=message;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();
+    const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('Copy failed');
+   }
+   button.textContent='Copied!';setTimeout(()=>button.textContent='Copy',1500);
+  }catch(_){button.textContent='Copy failed';setTimeout(()=>button.textContent='Copy',2000)}
+ }));
+</script></body></html>
